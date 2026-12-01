@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bin Exchange Analyzer</title>
+<meta name="description" content="Reads an AMR simulation debug log and reports how long it takes to replace a full bin with an empty one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="band top"><div class="in">
+  <div class="hd">
+    <div><h1>Bin exchange analyzer</h1><p>Drop a simulation debug log. It is read in your browser; nothing is uploaded.</p></div>
+    <div class="drop" id="drop">
+      <div><b id="fname">No log loaded</b><span id="fmeta">Drop a .txt debug log anywhere on this page</span></div>
+      <button class="btn" type="button" id="pick">Choose log file</button>
+      <input type="file" id="file" accept=".txt,.log,text/plain" hidden>
+    </div>
+  </div>
+  <div class="nav" id="nav" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-chute" aria-controls="p-chute" aria-selected="true">Chute</button>
+      <button role="tab" id="t-robot" aria-controls="p-robot" aria-selected="false">Robot</button>
+      <button role="tab" id="t-pack" aria-controls="p-pack" aria-selected="false">Packing point</button>
+    </div>
+    <div class="navr">
+      <label class="skip"><input type="checkbox" id="skip"> Skip first 15 min (warm-up)</label>
+      <div class="seg" role="group" aria-label="Statistic">
+        <button type="button" data-m="mean" aria-pressed="true">Average</button>
+        <button type="button" data-m="median" aria-pressed="false">Median</button>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="empty"><div class="in empty">
+  <div>
+    <h2>Load a log to see the exchange time</h2>
+    <p class="sub">Use the debug log the simulator writes (for example <code>2026-12-01_Debug.txt</code>). The page reports:</p>
+    <ul class="what">
+      <li><b>Chute</b>How long a chute waits from bin full until an empty bin is in place, split into four stages.</li>
+      <li><b>Robot</b>What one robot does in a loop: collect, drive to a packing point, swap, return an empty bin.</li>
+      <li><b>Packing point</b>Drive and queue time to each packing point, and how long the bin swap takes.</li>
+    </ul>
+  </div>
+  <p class="msg" id="msg" role="alert" hidden></p>
+</div></section>
+
+<main id="p-chute" role="tabpanel" aria-labelledby="t-chute" hidden></main>
+<main id="p-robot" role="tabpanel" aria-labelledby="t-robot" hidden></main>
+<main id="p-pack" role="tabpanel" aria-labelledby="t-pack" hidden></main>
+
+<footer class="band" style="padding-top:0"><div class="in"><p class="foot" id="foot"></p></div></footer>
+
+<div class="tip" id="tip" hidden></div>
+<div class="dropover" id="dropover" hidden><div>Drop the log to analyse it</div></div>
+
+<script src="js/parser.js"></script>
+<script src="js/analyze.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
